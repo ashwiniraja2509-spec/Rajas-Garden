@@ -1,0 +1,4 @@
+.admin-auth.json
+catalog-data.json
+node_modules/
+.env

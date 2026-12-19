@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rajas Garden | Live Plants, Herbal Soaps & Hair Oils in Cuddalore</title>
+  <meta name="description" content="Explore live plants, medicinal herbs, handcrafted herbal soaps and traditional hair oils from Rajas Garden, Cuddalore. Browse our nursery catalogue and order through WhatsApp." />
+  <meta name="theme-color" content="#1b3826" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rajas Garden | Botanical & Organics" />
+  <meta property="og:description" content="Live plants, herbal soaps and traditional hair oils from our Cuddalore nursery." />
+  <meta property="og:image" content="/logo.webp" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+  <link rel="preload" as="image" href="logo.webp" fetchpriority="high" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.webp">
+
+  <!-- PLNTS.com Inspired Theme CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site-enhancements.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plnts: {
+              forest: '#1b3826',
+              forestDark: '#12281a',
+              forestHover: '#264e36',
+              sage: '#2d5a3c',
+              sageLight: '#eaf2eb',
+              sageTint: '#f3f7f3',
+              cream: '#faf8f5',
+              warmCard: '#f5f2eb',
+              terracotta: '#c46d49',
+              gold: '#d4a34b',
+              border: '#e3ebe4'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#faf8f5] text-[#1b2820] antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- 1. MAIN NAVIGATION BAR (NO TICKER, NO TOP-RIGHT PHONE) -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e3ebe4] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo with Daisy Flower Logo -->
+      <a href="#" onclick="switchView('shop')" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden shadow-sm border border-[#bcd0bf] bg-white group-hover:scale-105 transition-transform flex-shrink-0">
+          <img fetchpriority="high" src="logo.webp" alt="Rajas Garden Daisy Logo" class="w-full h-full object-cover store-logo-img">
+        </div>
+        <div>
+          <div class="text-2xl font-black tracking-tight text-[#1b3826] flex items-center gap-1 font-editorial leading-none">
+            Rajas <span class="italic text-[#2d5a3c] font-normal">Garden</span>
+          </div>
+          <span class="text-[10px] text-[#5e6f64] uppercase font-bold tracking-widest block mt-0.5">
+            Cuddalore • Botanical & Organics
+          </span>
+        </div>
+      </a>
+
+      <!-- Category & View Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold text-[#2d3a31]">
+        <button onclick="switchView('shop')" class="nav-view-btn px-3 py-1.5 rounded-full hover:bg-[#f3f7f3] text-[#1b3826] transition" data-view="shop">
+          Shop All
+        </button>
+        <button onclick="setCategoryFilter('plants')" class="px-3 py-1.5 rounded-full hover:bg-[#f3f7f3] text-[#5e6f64] hover:text-[#1b3826] transition">
+          Live Plants
+        </button>
+        <button onclick="setCategoryFilter('soaps')" class="px-3 py-1.5 rounded-full hover:bg-[#f3f7f3] text-[#5e6f64] hover:text-[#1b3826] transition">
+          Herbal Soaps
+        </button>
+        <button onclick="setCategoryFilter('oils')" class="px-3 py-1.5 rounded-full hover:bg-[#f3f7f3] text-[#5e6f64] hover:text-[#1b3826] transition">
+          Hair Oil (250ml & 500ml)
+        </button>
+
+        <div class="h-4 w-px bg-[#e3ebe4] mx-1"></div>
+
+        <!-- AUTH / LOGIN BUTTON (CUSTOMER & ADMIN) -->
+        <button 
+          onclick="openAuthPage('customer')" 
+          id="navAuthBtn"
+          class="nav-view-btn px-3.5 py-1.5 rounded-full hover:bg-[#f3f7f3] text-[#1b3826] font-bold transition flex items-center gap-1.5 border border-[#e3ebe4]"
+          data-view="auth"
+          title="Login or Register"
+        >
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#1b3826]"></i>
+          <span id="navAuthLabel">Login</span>
+        </button>
+
+        <!-- ADMIN PORTAL DIRECT ACCESS -->
+        <button 
+          onclick="openAuthPage('admin')" 
+          class="nav-view-btn px-3.5 py-1.5 rounded-full bg-[#f3f7f3] hover:bg-[#eaf2eb] text-[#1b3826] font-bold transition flex items-center gap-1.5 border border-[#bcd0bf]"
+          data-view="admin"
+          title="Nursery Admin Portal"
+        >
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-[#2d5a3c]"></i>
+          <span>Admin Portal</span>
+        </button>
+      </nav>
+
+      <!-- Search Bar & Cart Actions (No phone number in top right corner) -->
+      <div class="flex items-center gap-2.5 sm:gap-3 flex-1 justify-end max-w-sm">
+        
+        <!-- Search Input Pill -->
+        <div class="relative w-full max-w-xs">
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Search plants, soaps, hair oil..."
+            class="w-full bg-[#f3f7f3] text-[#1b2820] text-xs font-medium pl-9 pr-4 py-2 rounded-full border border-transparent focus:border-[#2d5a3c] focus:bg-white focus:outline-none transition"
+            oninput="handleSearch(this.value)"
+          >
+          <i data-lucide="search" class="w-4 h-4 text-[#5e6f64] absolute left-3 top-2.5"></i>
+        </div>
+
+        <!-- Mobile Login Shortcut -->
+        <button 
+          onclick="openAuthPage('customer')" 
+          class="md:hidden p-2 rounded-full bg-[#f3f7f3] text-[#1b3826] border border-[#e3ebe4]"
+          title="Login"
+        >
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Cart Button Pill with Running Total -->
+        <button 
+          type="button" 
+          id="cartToggleBtn"
+          onclick="toggleCartDrawer(true)"
+          class="btn-plnts-primary px-3.5 sm:px-4 py-2 flex items-center gap-2 text-xs flex-shrink-0"
+          aria-label="View Shopping Cart"
+        >
+          <div class="relative">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-[#86efac]"></i>
+            <span 
+              id="cartBadgeCount" 
+              class="absolute -top-2 -right-2.5 bg-[#c46d49] text-white font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow"
+            >
+              0
+            </span>
+          </div>
+          <span class="font-bold hidden sm:inline" id="cartTotalHeader">₹0</span>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 1: MAIN SHOP STOREFRONT -->
+  <!-- ======================================================== -->
+  <div id="shopView">
+    <span id="shop" class="anchor-target"></span>
+    
+    <!-- Hero Banner: "Growing Happiness" -->
+    <section class="relative bg-[#eaf2eb] border-b border-[#e3ebe4] overflow-hidden py-10 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-5">
+            
+            <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-[#bcd0bf] text-xs font-bold text-[#1b3826] shadow-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#c46d49]"></i>
+              <span>Fresh From The Nursery • 100% Organic</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-black text-[#1b3826] tracking-tight font-editorial leading-[1.1]">
+              Growing happiness. <br>
+              <span class="italic font-normal text-[#2d5a3c]">Welcome to Rajas Garden.</span>
+            </h1>
+
+            <p class="text-[#5e6f64] text-sm sm:text-base leading-relaxed max-w-xl">
+              Everything you need to create your own green sanctuary! Cultivated with care at our Cuddalore nursery: live medicinal & home plants, handcrafted cold-processed herbal soaps, and 100% pure herbal hair oils.
+            </p>
+
+            <!-- Address Card Pill -->
+            <div class="bg-white/90 backdrop-blur rounded-2xl p-3.5 border border-[#bcd0bf] flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#eaf2eb] text-[#1b3826] flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-[#1b3826]"></i>
+                </div>
+                <div>
+                  <span class="font-bold text-[#1b3826] block" id="heroAddressEn">No. 9A, North Venugopalapuram, Manjakuppam, Cuddalore - 607001</span>
+                  <span class="text-[#5e6f64] text-[11px] block">Open Daily: 7:00 AM - 8:30 PM • Cuddalore Nursery</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button 
+                  onclick="openWhatsAppDirect()" 
+                  class="btn-plnts-primary px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#86efac]"></i>
+                  <span>WhatsApp Order</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button 
+                onclick="setCategoryFilter('plants')" 
+                class="btn-plnts-primary px-6 py-3 text-sm inline-flex items-center gap-2"
+              >
+                <i data-lucide="flower-2" class="w-4 h-4"></i>
+                <span>Shop All Plants</span>
+              </button>
+
+              <button 
+                onclick="setCategoryFilter('oils')" 
+                class="btn-plnts-secondary px-6 py-3 text-sm inline-flex items-center gap-2"
+              >
+                <i data-lucide="droplet" class="w-4 h-4 text-[#2d5a3c]"></i>
+                <span>Hair Oil (250ml & 500ml)</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- 3 Brand Roundels (Plants, Soaps, Hair Oil) -->
+          <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+            
+            <div 
+              onclick="setCategoryFilter('plants')"
+              class="group cursor-pointer bg-white rounded-3xl p-4 text-center border border-[#e3ebe4] hover:border-[#1b3826] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5"
+            >
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-[#eaf2eb] group-hover:bg-[#1b3826] group-hover:text-white text-[#1b3826] flex items-center justify-center mb-3 transition shadow-inner">
+                <i data-lucide="flower-2" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3826] group-hover:text-[#2d5a3c]">Live Plants</h3>
+              <span id="heroPlantsCount" class="text-[11px] text-[#5e6f64] block mt-0.5">8 Varieties</span>
+              <span class="mt-2.5 inline-block text-[10px] bg-[#f3f7f3] text-[#1b3826] font-bold px-2 py-0.5 rounded-full">
+                Shop →
+              </span>
+            </div>
+
+            <div 
+              onclick="setCategoryFilter('soaps')"
+              class="group cursor-pointer bg-white rounded-3xl p-4 text-center border border-[#e3ebe4] hover:border-[#c46d49] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5"
+            >
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-[#feebe3] group-hover:bg-[#c46d49] group-hover:text-white text-[#c46d49] flex items-center justify-center mb-3 transition shadow-inner">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3826] group-hover:text-[#c46d49]">Herbal Soaps</h3>
+              <span id="heroSoapsCount" class="text-[11px] text-[#5e6f64] block mt-0.5">4 Varieties</span>
+              <span class="mt-2.5 inline-block text-[10px] bg-[#feebe3] text-[#c46d49] font-bold px-2 py-0.5 rounded-full">
+                Shop →
+              </span>
+            </div>
+
+            <!-- Changed from Wood Oils to Hair Oil -->
+            <div 
+              onclick="setCategoryFilter('oils')"
+              class="group cursor-pointer bg-white rounded-3xl p-4 text-center border border-[#e3ebe4] hover:border-[#d4a34b] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5"
+            >
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-[#fef5e7] group-hover:bg-[#d4a34b] group-hover:text-white text-[#d4a34b] flex items-center justify-center mb-3 transition shadow-inner">
+                <i data-lucide="droplet" class="w-7 h-7"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3826] group-hover:text-[#d4a34b]">Hair Oil</h3>
+              <span id="heroOilsCount" class="text-[11px] text-[#5e6f64] block mt-0.5">250ml & 500ml</span>
+              <span class="mt-2.5 inline-block text-[10px] bg-[#fef5e7] text-[#926017] font-bold px-2 py-0.5 rounded-full">
+                Shop →
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="border-b border-[#e3ebe4] bg-white py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold text-[#2d3a31]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-[#eaf2eb] flex items-center justify-center text-[#1b3826] flex-shrink-0">
+              <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+            </div>
+            <span>Direct From Our Nursery</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-[#eaf2eb] flex items-center justify-center text-[#1b3826] flex-shrink-0">
+              <i data-lucide="heart" class="w-3.5 h-3.5 text-[#c46d49]"></i>
+            </div>
+            <span>30 Days Plant Health Guarantee</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-[#eaf2eb] flex items-center justify-center text-[#1b3826] flex-shrink-0">
+              <i data-lucide="package" class="w-3.5 h-3.5"></i>
+            </div>
+            <span>Safe Eco Protective Packaging</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-[#eaf2eb] flex items-center justify-center text-[#1b3826] flex-shrink-0">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#1b3826]"></i>
+            </div>
+            <span>Instant WhatsApp Plant Doctor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+      
+      <!-- Category & Sort Controls -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
+          <button onclick="setCategoryFilter('all')" class="category-pill active px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 whitespace-nowrap" data-tab="all">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>All Products (<span id="tabCountAll">16</span>)</span>
+          </button>
+          <button onclick="setCategoryFilter('plants')" class="category-pill px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 whitespace-nowrap" data-tab="plants">
+            <i data-lucide="sprout" class="w-3.5 h-3.5 text-[#2d5a3c]"></i>
+            <span>Live Plants (<span id="tabCountPlants">8</span>)</span>
+          </button>
+          <button onclick="setCategoryFilter('soaps')" class="category-pill px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 whitespace-nowrap" data-tab="soaps">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#c46d49]"></i>
+            <span>Herbal Soaps (<span id="tabCountSoaps">4</span>)</span>
+          </button>
+          <button onclick="setCategoryFilter('oils')" class="category-pill px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 whitespace-nowrap" data-tab="oils">
+            <i data-lucide="droplet" class="w-3.5 h-3.5 text-[#d4a34b]"></i>
+            <span>Hair Oil (<span id="tabCountOils">4</span>)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-3 w-full md:w-auto text-xs text-[#5e6f64]">
+          <span id="resultsCount" class="font-medium">Showing 16 items</span>
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="font-semibold hidden sm:inline">Sort by:</label>
+            <select id="sortSelect" onchange="handleSortChange(this.value)" class="bg-white border border-[#e3ebe4] text-[#1b2820] text-xs rounded-full px-3 py-1.5 focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] font-semibold">
+              <option value="featured">Featured Favorites</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Customer Ratings</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Notice -->
+      <div id="filterNotice" class="hidden mb-6 bg-[#eaf2eb] border border-[#bcd0bf] rounded-2xl p-3 flex items-center justify-between text-xs text-[#1b3826]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="filter" class="w-4 h-4 text-[#1b3826]"></i>
+          <span id="filterNoticeText">Filtering items...</span>
+        </div>
+        <button onclick="clearSearchAndFilter()" class="text-[#1b3826] hover:underline font-bold">
+          Clear Filter (Show All)
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-[#e3ebe4] shadow-sm">
+        <div class="w-16 h-16 bg-[#eaf2eb] text-[#1b3826] rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-lg font-bold text-[#1b3826] mb-1">No botanical items found</h3>
+        <p class="text-[#5e6f64] text-sm max-w-md mx-auto mb-4">
+          We couldn't find matching plants, soaps, or hair oils for your query. Try searching for "Tulsi", "Hair Oil", "Neem Soap", or "Jasmine".
+        </p>
+        <button onclick="clearSearchAndFilter()" class="btn-plnts-primary text-xs px-5 py-2.5">
+          View All Products
+        </button>
+      </div>
+
+    </main>
+
+
+    <!-- Brand story, care journal and contact information -->
+    <section id="about" class="editorial-section about-section">
+      <div class="editorial-inner about-grid">
+        <div>
+          <p class="eyebrow">Rooted in Cuddalore</p>
+          <h2>Growing happiness, one plant at a time.</h2>
+          <p>Rajas Garden brings together a love of living greenery and traditional botanical products. From our Cuddalore nursery, explore live plants, medicinal herbs, handcrafted herbal soaps and hair oils.</p>
+          <p>Our aim is to make it easier for every home to welcome a little more nature into everyday life.</p>
+          <a class="btn-plnts-primary editorial-cta" href="#shop">Explore the collection</a>
+        </div>
+        <div class="about-note"><span class="note-mark">✳</span><p>Plants for your space.<br>Botanicals for your routine.<br>A greener everyday.</p><small>RAJAS GARDEN · CUDDALORE</small></div>
+      </div>
+    </section>
+    <section id="care" class="editorial-section care-section">
+      <div class="editorial-inner">
+        <p class="eyebrow">The growing journal</p><h2>Small tips for happier plants.</h2>
+        <div class="care-grid">
+          <article class="care-card"><span>01 · LIGHT</span><h3>Find the right light</h3><p>Match each plant to its preferred light. Many indoor foliage plants do best in bright, indirect light rather than harsh afternoon sun.</p></article>
+          <article class="care-card"><span>02 · WATER</span><h3>Check before watering</h3><p>Feel the top layer of potting mix first. Water according to the plant and season, and make sure excess water can drain away.</p></article>
+          <article class="care-card"><span>03 · SOIL</span><h3>Give roots room to breathe</h3><p>Use a suitable potting mix and a container with drainage holes. Refresh compacted soil when a plant needs repotting.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="editorial-section contact-section">
+      <div class="editorial-inner contact-grid">
+        <div><p class="eyebrow">Visit or get in touch</p><h2>Let’s make room for green.</h2><p>Questions about a plant, product availability or an order? Contact the Rajas Garden team.</p>
+          <div class="contact-detail"><strong>Visit our nursery</strong><span>No. 9A, North Venugopalapuram, Manjakuppam, Cuddalore - 607001, Tamil Nadu</span></div>
+          <div class="contact-detail"><strong>Call us</strong><a href="tel:+919445520133">+91 94455 20133</a></div>
+          <div class="contact-detail"><strong>Email</strong><a href="mailto:rajasgarden.nursery@gmail.com">rajasgarden.nursery@gmail.com</a></div>
+          <a class="btn-plnts-primary editorial-cta" href="https://wa.me/919445520133" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+        <div class="map-frame"><iframe title="Map to Rajas Garden, Cuddalore" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=North%20Venugopalapuram%2C%20Manjakuppam%2C%20Cuddalore%20607001&output=embed"></iframe></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 2: LOGIN & REGISTER PAGE (CUSTOMER & ADMIN) -->
+  <!-- ======================================================== -->
+  <section id="authView" class="hidden flex-1 max-w-xl mx-auto w-full px-4 sm:px-6 py-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#e3ebe4] shadow-xl animate-plnts-toast">
+      
+      <!-- Logo & Title -->
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-sm border border-[#bcd0bf] mx-auto mb-3">
+          <img fetchpriority="high" src="logo.webp" alt="Rajas Garden Logo" class="w-full h-full object-cover">
+        </div>
+        <h2 class="text-2xl font-black font-editorial text-[#1b3826]">Welcome to Rajas Garden</h2>
+        <p class="text-xs text-[#5e6f64] mt-0.5">Please sign in to access your orders or manage the nursery</p>
+      </div>
+
+      <!-- Main Login Mode Switcher (Customer vs Admin) -->
+      <div class="flex rounded-2xl bg-[#f3f7f3] p-1.5 mb-6 text-xs font-bold border border-[#e3ebe4]">
+        <button 
+          type="button"
+          onclick="toggleAuthRole('customer')" 
+          id="authRoleCustomerBtn"
+          class="flex-1 py-2 rounded-xl text-center transition bg-[#1b3826] text-white shadow-sm"
+        >
+          🌿 Customer Account
+        </button>
+        <button 
+          type="button"
+          onclick="toggleAuthRole('admin')" 
+          id="authRoleAdminBtn"
+          class="flex-1 py-2 rounded-xl text-center transition text-[#5e6f64] hover:text-[#1b3826]"
+        >
+          🛡️ Nursery Admin Portal
+        </button>
+      </div>
+
+      <!-- CUSTOMER AUTH BOX -->
+      <div id="customerAuthBox">
+        
+        <!-- Tab: Sign In vs Register -->
+        <div class="flex items-center justify-center gap-6 border-b border-[#f0f4f0] pb-3 mb-5 text-xs font-bold">
+          <button 
+            type="button"
+            onclick="toggleCustomerForm('login')" 
+            id="custTabLogin" 
+            class="text-[#1b3826] border-b-2 border-[#1b3826] pb-1.5"
+          >
+            Sign In
+          </button>
+          <button 
+            type="button"
+            onclick="toggleCustomerForm('register')" 
+            id="custTabRegister" 
+            class="text-[#5e6f64] hover:text-[#1b3826] pb-1.5"
+          >
+            Create New Account
+          </button>
+        </div>
+
+        <!-- Customer Login Form -->
+        <form id="customerLoginForm" onsubmit="handleCustomerLogin(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Mobile Number or Email*</label>
+            <input 
+              type="text" 
+              id="loginCustIdentifier" 
+              class="w-full px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl bg-[#faf8f5] focus:outline-none focus:ring-1 focus:ring-[#1b3826]" 
+              placeholder="e.g. 9445520133 or customer@example.com" 
+              required
+            >
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Password*</label>
+            <input 
+              type="password" 
+              id="loginCustPassword" 
+              class="w-full px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl bg-[#faf8f5] focus:outline-none focus:ring-1 focus:ring-[#1b3826]" 
+              placeholder="Enter your password" 
+              required
+            >
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-[#5e6f64]">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-[#1b3826]">
+              <span>Remember me</span>
+            </label>
+            <a href="#" onclick="showToast('Password reset link sent to registered mobile!'); return false;" class="text-[#1b3826] hover:underline font-semibold">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full btn-plnts-primary py-3 text-xs font-bold">
+            Sign In to My Account
+          </button>
+
+          <button 
+            type="button" 
+            onclick="demoCustomerLogin()"
+            class="w-full btn-plnts-secondary py-2.5 text-xs font-bold flex items-center justify-center gap-1.5"
+          >
+            <span>⚡ 1-Click Customer Demo Sign In</span>
+          </button>
+        </form>
+
+        <!-- Customer Register Form -->
+        <form id="customerRegisterForm" onsubmit="handleCustomerRegister(event)" class="hidden space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Full Name*</label>
+            <input type="text" id="regName" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1b3826] mb-1">Mobile No.*</label>
+              <input type="tel" id="regPhone" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="9876543210" required>
+            </div>
+            <div>
+              <label class="block font-bold text-[#1b3826] mb-1">Email*</label>
+              <input type="email" id="regEmail" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="name@mail.com" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Delivery Address*</label>
+            <input type="text" id="regAddress" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="Street name, Area, City" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#1b3826] mb-1">Pincode*</label>
+              <input type="text" id="regPincode" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="607001" required>
+            </div>
+            <div>
+              <label class="block font-bold text-[#1b3826] mb-1">Create Password*</label>
+              <input type="password" id="regPassword" class="w-full px-3.5 py-2 border border-[#e3ebe4] rounded-xl bg-[#faf8f5]" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full btn-plnts-primary py-3 text-xs font-bold mt-1">
+            Create Account & Enter Portal
+          </button>
+        </form>
+
+      </div>
+
+      <!-- ADMIN AUTH BOX -->
+      <div id="adminAuthBox" class="hidden">
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-xs">
+          <div class="p-3.5 bg-[#fef5e7] border border-[#fbd38d] rounded-2xl text-[11px] text-[#926017] flex items-start gap-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <span class="font-bold block">Dad's Nursery Administration Area</span>
+              <span>Manage live plants, herbal soaps, hair oil, prices, quantities and orders.</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Admin Username / Email</label>
+            <input 
+              type="text" 
+              id="adminUsernameInput"
+              value="" autocomplete="username" 
+              class="w-full px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl bg-[#faf8f5] focus:outline-none focus:ring-1 focus:ring-[#1b3826]" 
+              required
+            >
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#1b3826] mb-1">Admin PIN / Password</label>
+            <input 
+              type="password" 
+              id="adminPinInput" 
+              placeholder="At least 8 characters" autocomplete="current-password" 
+              class="w-full px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl bg-[#faf8f5] focus:outline-none focus:ring-1 focus:ring-[#1b3826]" 
+              required
+            >
+          </div>
+
+          <p id="adminLoginHelp" class="text-[11px] text-[#5e6f64]">Checking admin account setup…</p>
+          <button type="submit" class="w-full btn-plnts-primary py-3 text-xs font-bold">
+            Sign In / Create Admin Account
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#f0f4f0] text-center">
+        <button onclick="switchView('shop')" class="text-xs text-[#5e6f64] hover:text-[#1b3826] font-semibold">
+          ← Back to Rajas Garden Storefront
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 3: USER DASHBOARD (CUSTOMER PORTAL) -->
+  <!-- ======================================================== -->
+  <section id="userDashboardView" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- User Welcome Header Banner -->
+    <div class="bg-[#1b3826] text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-[#264e36] border-2 border-[#86efac] flex items-center justify-center text-white text-2xl font-black font-editorial">
+          AK
+        </div>
+        <div>
+          <span class="text-xs uppercase font-bold tracking-wider text-[#86efac] block">Customer Portal</span>
+          <h2 class="text-2xl sm:text-3xl font-black font-editorial text-white">
+            Hello, <span id="userDashGreetingName">Ashwini Kumar</span> 👋
+          </h2>
+          <p class="text-xs text-[#bcd0bf] mt-0.5">Track your orders, re-order hair oils, and view plant care guidelines.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="switchView('shop')" class="btn-plnts-secondary bg-white text-[#1b3826] px-4 py-2 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span>Continue Shopping</span>
+        </button>
+
+        <button onclick="userLogout()" class="bg-[#264e36] hover:bg-[#2d5a3c] text-white px-3.5 py-2 text-xs font-bold rounded-full transition flex items-center gap-1">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- User Dashboard Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+      <button onclick="setUserTab('orders')" class="user-tab-btn active px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-[#1b3826] text-white shadow-sm" data-tab="orders">
+        <i data-lucide="package" class="w-3.5 h-3.5"></i>
+        <span>My Orders</span>
+      </button>
+
+      <button onclick="setUserTab('wishlist')" class="user-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="wishlist">
+        <i data-lucide="heart" class="w-3.5 h-3.5 text-[#c46d49]"></i>
+        <span>My Wishlist</span>
+      </button>
+
+      <button onclick="setUserTab('care')" class="user-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="care">
+        <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#2d5a3c]"></i>
+        <span>Plant & Oil Guides</span>
+      </button>
+
+      <button onclick="setUserTab('profile')" class="user-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="profile">
+        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+        <span>Profile & Address</span>
+      </button>
+    </div>
+
+    <!-- User Tab Content Container -->
+    <div id="userDashboardContent"></div>
+
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- VIEW 4: ADMIN DASHBOARD (DAD'S PORTAL) -->
+  <!-- ======================================================== -->
+  <section id="adminDashboardView" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Admin Header Banner -->
+    <div class="bg-[#1b3826] text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 bg-[#264e36] text-[#86efac] px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-2 border border-[#2d5a3c]">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Nursery Administrator Portal</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black font-editorial text-white">
+          Rajas Garden • Store Management
+        </h2>
+        <p class="text-xs text-[#bcd0bf] mt-0.5">Control live orders, hair oil prices, inventory availability, and customer WhatsApp dispatch.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="switchView('shop')" class="btn-plnts-secondary bg-white text-[#1b3826] px-4 py-2 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span>Live Storefront</span>
+        </button>
+
+        <button onclick="adminLogout()" class="bg-[#264e36] hover:bg-[#2d5a3c] text-white px-3.5 py-2 text-xs font-bold rounded-full transition flex items-center gap-1">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+      <button onclick="setAdminTab('overview')" class="admin-tab-btn active px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-[#1b3826] text-white shadow-sm" data-tab="overview">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+        <span>Overview & Analytics</span>
+      </button>
+
+      <button onclick="setAdminTab('orders')" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="orders">
+        <i data-lucide="package" class="w-3.5 h-3.5"></i>
+        <span>Orders Manager</span>
+      </button>
+
+      <button onclick="setAdminTab('inventory')" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="inventory">
+        <i data-lucide="tags" class="w-3.5 h-3.5"></i>
+        <span>Inventory & Prices</span>
+      </button>
+
+      <button onclick="setAdminTab('add')" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="add">
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[#2d5a3c]"></i>
+        <span>Add New Product</span>
+      </button>
+
+      <button onclick="setAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-[#5e6f64] hover:bg-[#f3f7f3] border border-[#e3ebe4]" data-tab="settings">
+        <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+        <span>Store Settings</span>
+      </button>
+    </div>
+
+    <!-- Admin Tab Content Container -->
+    <div id="adminDashboardContent"></div>
+
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 5. PLNTS FOOTER & NURSERY DETAILS -->
+  <!-- ======================================================== -->
+  <footer id="storeContactSection" class="bg-[#1b3826] text-[#eaf2eb] border-t border-[#2d5a3c] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Col 1: Brand & Bio -->
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm border border-[#2d5a3c] bg-white flex-shrink-0">
+              <img fetchpriority="high" src="logo.webp" alt="Rajas Garden Daisy Logo" class="w-full h-full object-cover store-logo-img">
+            </div>
+            <div>
+              <span class="text-xl font-black font-editorial text-white">Rajas Garden</span>
+              <span class="block text-[11px] text-[#86efac] font-semibold tracking-wider uppercase">Cuddalore • Botanical & Organics</span>
+            </div>
+          </div>
+          <p class="text-xs text-[#bcd0bf] leading-relaxed">
+            Your neighborhood botanical shop dedicated to living greenery, handcrafted herbal wellness bars, and 100% pure herbal hair oils.
+          </p>
+          <div class="pt-1 text-xs text-[#86efac] flex items-center gap-2 font-medium">
+            <i data-lucide="truck" class="w-4 h-4"></i>
+            <span>Doorstep express nursery delivery</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Categories -->
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-3.5">Quick Navigation</h4>
+          <ul class="space-y-2.5 text-xs text-[#bcd0bf]">
+            <li>
+              <button onclick="switchView('shop'); setCategoryFilter('plants');" class="hover:text-white transition flex items-center gap-2">
+                <span>🌱 Live Houseplants & Medicinal Herbs</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="switchView('shop'); setCategoryFilter('soaps');" class="hover:text-white transition flex items-center gap-2">
+                <span>🧼 Handcrafted Herbal Body Bars</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="switchView('shop'); setCategoryFilter('oils');" class="hover:text-white transition flex items-center gap-2">
+                <span>🥥 Herbal Hair Oil (250ml & 500ml)</span>
+              </button>
+            </li>
+            <li class="pt-2">
+              <button onclick="openAuthPage('customer')" class="text-[#86efac] hover:underline font-bold flex items-center gap-1.5">
+                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                <span>Customer Login / Portal</span>
+              </button>
+            </li>
+            <li>
+              <button onclick="openAuthPage('admin')" class="text-[#fbbf24] hover:underline font-bold flex items-center gap-1.5">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                <span>Admin Login Portal (Dad's Portal)</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Nursery Location & Timings -->
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-3.5">Nursery Location</h4>
+          <div class="space-y-2.5 text-xs text-[#bcd0bf]">
+            <div class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#86efac] flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="text-white block font-medium" id="footerAddressEn">No. 9A, North Venugopalapuram, Manjakuppam, Cuddalore - 607001</span>
+                <span class="text-[#86efac] block text-[11px]">Nursery & Organic Farm</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-[#86efac] flex-shrink-0"></i>
+              <span>Monday - Sunday: 7:00 AM - 8:30 PM</span>
+            </div>
+            <div class="flex items-center gap-2 text-[#86efac]">
+              <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+              <span>Eco Certified Nursery Practices</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Contact & WhatsApp Order -->
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-3.5">Customer Support</h4>
+          <div class="space-y-3">
+            <a 
+              href="tel:9445520133" 
+              class="flex items-center gap-2 text-white bg-[#264e36] hover:bg-[#2d5a3c] border border-[#2d5a3c] px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition"
+            >
+              <i data-lucide="phone" class="w-4 h-4 text-[#86efac]"></i>
+              <span id="footerPhoneText">+91 94455 20133</span>
+            </a>
+
+            <button 
+              type="button" 
+              onclick="openWhatsAppDirect()"
+              class="w-full flex items-center justify-center gap-2 bg-[#2d5a3c] hover:bg-[#386d4b] text-white font-bold px-3.5 py-2.5 rounded-2xl text-xs transition shadow-sm border border-[#3e7853]"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#86efac]"></i>
+              <span>Direct WhatsApp Order</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-[#264e36] flex flex-col sm:flex-row items-center justify-between text-xs text-[#86efac] gap-3">
+        <div>
+          © 2026 Rajas Garden. All rights reserved.
+        </div>
+        <div class="flex items-center gap-5">
+          <span class="hover:text-white cursor-pointer" onclick="toggleCartDrawer(true)">Shopping Cart</span>
+          <span class="hover:text-white cursor-pointer" onclick="openAuthPage('customer')">Customer Account</span>
+          <span class="hover:text-white cursor-pointer" onclick="openAuthPage('admin')">Admin Portal</span>
+          <a href="privacy.html" class="hover:text-white">Privacy</a>
+          <a href="terms.html" class="hover:text-white">Terms</a>
+          <a href="#contact" class="hover:text-white">Contact</a>
+          <span class="hover:text-white cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Top ↑</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 6. PLNTS CART DRAWER -->
+  <!-- ======================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawer(false)"></div>
+
+  <aside 
+    id="cartDrawer" 
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out"
+  >
+    <div class="bg-[#1b3826] text-white px-6 py-4 flex items-center justify-between border-b border-[#2d5a3c]">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#86efac]"></i>
+        <div>
+          <h2 class="font-bold text-base leading-tight">Your Green Cart</h2>
+          <span class="text-xs text-[#bcd0bf]"><span id="cartDrawerCount">0</span> items selected</span>
+        </div>
+      </div>
+      <button 
+        type="button" 
+        onclick="toggleCartDrawer(false)"
+        class="text-[#bcd0bf] hover:text-white p-1 rounded-full hover:bg-[#264e36] transition"
+        aria-label="Close Cart"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="bg-[#f3f7f3] px-6 py-3 border-b border-[#e3ebe4] text-xs">
+      <div class="flex items-center justify-between font-semibold text-[#1b3826] mb-1.5">
+        <span id="freeDeliveryText">Add items worth ₹499 for FREE Delivery</span>
+        <span id="freeDeliveryRemaining" class="font-bold">₹499 left</span>
+      </div>
+      <div class="w-full bg-[#e3ebe4] rounded-full h-2 overflow-hidden">
+        <div id="freeDeliveryBar" class="bg-[#1b3826] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Item List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4 divide-y divide-[#f3f7f3]"></div>
+
+    <!-- Cart Footer with Totals & Checkout -->
+    <div class="bg-[#faf8f5] border-t border-[#e3ebe4] p-6 space-y-3.5">
+      <div class="space-y-1.5 text-xs text-[#5e6f64]">
+        <div class="flex justify-between">
+          <span>Subtotal:</span>
+          <span class="font-bold text-[#1b2820]" id="cartSubtotalText">₹0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Estimated Delivery:</span>
+          <span class="font-bold text-[#1b3826]" id="cartDeliveryText">FREE</span>
+        </div>
+        <div class="border-t border-[#e3ebe4] pt-2.5 flex justify-between items-baseline text-sm">
+          <span class="font-extrabold text-[#1b3826]">Total Amount:</span>
+          <span class="font-black text-2xl text-[#1b3826]" id="cartGrandTotalText">₹0</span>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button 
+          type="button" 
+          id="cartCheckoutBtn"
+          onclick="openCheckoutModal()"
+          class="w-full btn-plnts-primary py-3.5 px-4 text-sm flex items-center justify-center gap-2"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <span>Proceed to Checkout</span>
+        </button>
+
+        <button 
+          type="button" 
+          onclick="orderViaWhatsAppDirect()"
+          class="w-full btn-plnts-secondary py-2.5 px-4 text-xs flex items-center justify-center gap-2 font-bold"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#1b3826]"></i>
+          <span>Instant WhatsApp Order</span>
+        </button>
+      </div>
+
+      <div class="text-[11px] text-center text-[#5e6f64] flex items-center justify-center gap-1.5">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1b3826]"></i>
+        <span>Verified botanical delivery by Rajas Garden</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- 7. PRODUCT DETAIL MODAL -->
+  <!-- ========================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative my-8 animate-plnts-toast border border-[#e3ebe4]">
+      <button 
+        type="button" 
+        onclick="closeProductModal()"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1b3826] flex items-center justify-center shadow-md transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 7B. ADMIN EDIT PRODUCT MODAL -->
+  <!-- ========================================== -->
+  <div id="editProductModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl relative my-8 animate-plnts-toast border border-[#e3ebe4]">
+      <div class="bg-[#1b3826] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="pencil" class="w-4 h-4 text-[#86efac]"></i>
+          <h3 class="font-bold text-base">Edit Product Details</h3>
+        </div>
+        <button type="button" onclick="closeEditProductModal()" class="text-[#bcd0bf] hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="editProductModalBody" class="p-6 max-h-[82vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 8. CHECKOUT / ORDER MODAL -->
+  <!-- ========================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl relative my-8 border border-[#e3ebe4]">
+      
+      <div class="bg-[#1b3826] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-[#86efac]"></i>
+          <h3 class="font-bold text-base">Complete Your Order • Rajas Garden</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-[#bcd0bf] hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="handlePlaceOrder(event)" class="p-6 space-y-4">
+        
+        <div class="bg-[#faf8f5] border border-[#e3ebe4] rounded-2xl p-3.5 text-xs">
+          <div class="flex justify-between font-bold text-[#1b3826] pb-2 border-b border-[#e3ebe4]">
+            <span>Order Summary (<span id="checkoutItemCount">0</span> items)</span>
+            <span id="checkoutTotalAmount" class="text-[#1b3826] font-black text-sm">₹0</span>
+          </div>
+          <div id="checkoutItemsList" class="mt-2 space-y-1 max-h-28 overflow-y-auto text-[#5e6f64] pr-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#1b3826] mb-1">Your Full Name*</label>
+            <input type="text" id="custName" required placeholder="e.g. Ramesh Kumar" class="w-full text-xs px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] bg-[#fbf9f6]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#1b3826] mb-1">WhatsApp / Phone Number*</label>
+            <input type="tel" id="custPhone" required placeholder="e.g. 9876543210" class="w-full text-xs px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] bg-[#fbf9f6]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#1b3826] mb-1">Delivery Address*</label>
+          <textarea id="custAddress" rows="2" required placeholder="Door No, Street Name, Landmark, City/Town" class="w-full text-xs px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] bg-[#fbf9f6]"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#1b3826] mb-1">Pincode*</label>
+            <input type="text" id="custPincode" required placeholder="e.g. 607001" class="w-full text-xs px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] bg-[#fbf9f6]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#1b3826] mb-1">Delivery Notes (Optional)</label>
+            <input type="text" id="custNotes" placeholder="e.g. Deliver before 12 PM" class="w-full text-xs px-3.5 py-2.5 border border-[#e3ebe4] rounded-xl focus:ring-1 focus:ring-[#1b3826] focus:border-[#1b3826] bg-[#fbf9f6]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#1b3826] mb-2">Select Payment Method*</label>
+          <div class="grid grid-cols-3 gap-2.5 text-xs">
+            <label class="flex flex-col items-center text-center p-3 border-2 rounded-2xl cursor-pointer hover:border-[#1b3826] has-[:checked]:border-[#1b3826] has-[:checked]:bg-[#eaf2eb] transition">
+              <input type="radio" name="payMethod" value="whatsapp" checked class="hidden">
+              <i data-lucide="message-circle" class="w-5 h-5 text-[#1b3826] mb-1"></i>
+              <span class="font-bold text-[#1b3826]">WhatsApp</span>
+              <span class="text-[10px] text-[#5e6f64]">Direct Order</span>
+            </label>
+
+            <label class="flex flex-col items-center text-center p-3 border-2 rounded-2xl cursor-pointer hover:border-[#1b3826] has-[:checked]:border-[#1b3826] has-[:checked]:bg-[#eaf2eb] transition">
+              <input type="radio" name="payMethod" value="upi" class="hidden">
+              <i data-lucide="qr-code" class="w-5 h-5 text-[#c46d49] mb-1"></i>
+              <span class="font-bold text-[#1b3826]">UPI / GPay</span>
+              <span class="text-[10px] text-[#5e6f64]">Scan & Pay</span>
+            </label>
+
+            <label class="flex flex-col items-center text-center p-3 border-2 rounded-2xl cursor-pointer hover:border-[#1b3826] has-[:checked]:border-[#1b3826] has-[:checked]:bg-[#eaf2eb] transition">
+              <input type="radio" name="payMethod" value="cod" class="hidden">
+              <i data-lucide="banknote" class="w-5 h-5 text-[#2d5a3c] mb-1"></i>
+              <span class="font-bold text-[#1b3826]">Cash on Delivery</span>
+              <span class="text-[10px] text-[#5e6f64]">Pay on Arrival</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full btn-plnts-primary py-3.5 px-4 text-sm flex items-center justify-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>Confirm & Place Order</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 9. ORDER SUCCESS MODAL -->
+  <!-- ========================================== -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative my-8 animate-plnts-toast border border-[#e3ebe4]" id="invoicePrintArea">
+      <div class="bg-[#1b3826] text-white p-6 text-center">
+        <div class="w-16 h-16 bg-[#eaf2eb] text-[#1b3826] rounded-full flex items-center justify-center mx-auto mb-3 shadow">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-2xl font-black font-editorial">Order Confirmed!</h3>
+        <p class="text-xs text-[#bcd0bf] mt-1">Thank you for ordering with Rajas Garden!</p>
+        <div class="mt-2 text-xs bg-[#264e36] inline-block px-3 py-1 rounded-full font-mono text-[#86efac]" id="successOrderId">
+          ORDER #RG-1042
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs">
+        <div id="successOrderDetails" class="bg-[#faf8f5] border border-[#e3ebe4] rounded-2xl p-4 space-y-2"></div>
+
+        <div class="p-3 bg-[#eaf2eb] rounded-2xl border border-[#bcd0bf] text-[#1b3826] flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-[#1b3826] flex-shrink-0 mt-0.5"></i>
+          <div>
+            <span class="font-bold block">Rajas Garden Team is preparing your order:</span>
+            <span>Your plants, soaps, and hair oils are being carefully hand-packed with eco-friendly protective materials.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" onclick="window.print()" class="flex-1 btn-plnts-secondary py-2.5 px-4 text-xs flex items-center justify-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print Receipt</span>
+          </button>
+          <button type="button" onclick="closeSuccessModal(); switchView('user');" class="flex-1 btn-plnts-primary py-2.5 px-4 text-xs flex items-center justify-center gap-2">
+            <span>View In My Orders</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-[#1b3826] text-white px-5 py-3 rounded-full shadow-2xl text-xs font-semibold border border-[#2d5a3c]">
+    <i data-lucide="check-circle" class="w-4 h-4 text-[#86efac]"></i>
+    <span id="toastMessage">Added to cart</span>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function toggleMobileNavigation(){const nav=document.getElementById('mobileNavigation');const btn=document.querySelector('.mobile-menu-toggle');const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');}
+    function closeMobileNavigation(){const nav=document.getElementById('mobileNavigation');const btn=document.querySelector('.mobile-menu-toggle');if(nav)nav.classList.remove('is-open');if(btn){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open navigation menu');}}
+  </script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
